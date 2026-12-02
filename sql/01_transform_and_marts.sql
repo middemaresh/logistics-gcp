@@ -19,6 +19,7 @@ FROM `YOUR_GCP_PROJECT_ID.logistics_analytics.shipment_events`
 QUALIFY ROW_NUMBER() OVER (
   PARTITION BY shipment_id
   ORDER BY event_timestamp DESC
+  Group By on_time
 ) = 1;
 
 CREATE OR REPLACE TABLE `YOUR_GCP_PROJECT_ID.logistics_analytics.carrier_performance` AS

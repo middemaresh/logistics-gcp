@@ -27,6 +27,7 @@ CREATE OR REPLACE TABLE `YOUR_GCP_PROJECT_ID.logistics_analytics.carrier_perform
 SELECT
   carrier,
   COUNT(*) AS shipment_count,
+
   COUNTIF(status = 'delivered') AS delivered_shipments,
   SAFE_DIVIDE(COUNTIF(on_time), COUNTIF(status = 'delivered')) AS on_time_delivery_rate,
   ROUND(AVG(IF(status = 'delivered', delivery_days, NULL)), 2) AS avg_delivery_days,
